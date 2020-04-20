@@ -4,13 +4,11 @@
 
 Параметры:
 * buildings: node_id[] - узлы "дома"
-* objects: node_id[] - узлы "объекты"
 * metrics: "to" | "from" | "to-from" - способ измерения расстояния (туда, обратно, туда-обратно)
 
 ```json
 {
     "buildings": ["111", "222", "333"],
-    "objects": ["444", "555"],
     "metrics": "from-to"
 }
 ```
@@ -30,13 +28,11 @@
 ### GET /objects/find/in_radius
 Параметры:
 * buildings: node_id[]
-* objects: node_id[]
 * metrics: "to" | "from" | "to-from"
 * max_dist: double - максимальное расстояние
 ```json
 {
     "buildings": ["111", "222", "333"],
-    "objects": ["444", "555"],
     "metrics": "from-to",
     "max_dist": 500
 }
