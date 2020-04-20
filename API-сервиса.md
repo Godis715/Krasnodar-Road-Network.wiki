@@ -37,8 +37,8 @@
     "max_dist": 500
 }
 ```
-Возвращает словарь: node_id-> node_id[]
-```json
+Возвращает словарь: node_id -> node_id[]
+```json 
 {
     "111": ["444"],
     "222": [],
@@ -70,7 +70,7 @@
 Параметры:
 * buildings: node_id[]
 * object: node_id
-* metrics: "to" | "from" | "to-from"
+* metrics: "to" | "from" | "to-from" (нужно?)
 
 Возвращает дерево кратчайших путей, вес дерева и сумму кратчайших путей:
 
@@ -90,4 +90,38 @@
             }
         }
     }
+```
+
+### GET /clustering
+
+Параметры:
+* buildings: node_id[]
+* metrics: "to" | "from" | "to-from" (нужно?)
+* clusters_n: int
+```json
+{
+    "buildings": ["111", "222", "333"],
+    "metrics": "from-to"
+}
+```
+
+Возвращает `clusters_n` дендрограмм:
+```json
+[
+    {
+        "height": 1,
+        "children": [
+            {
+                "height": 3,
+                "...": "..."
+            },
+            {
+                "...": "..."
+            }
+        ]
+    },
+    {
+        "...": "..."
+    }
+]
 ```
