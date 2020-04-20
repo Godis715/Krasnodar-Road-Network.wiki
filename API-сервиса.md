@@ -85,8 +85,6 @@
         "shortest_paths_tree": {
             "root": {
                 "node_id": "123",
-                "lat": 123,
-                "lng": 456,
                 "children": [
                     {
                         "node_id": "456",
