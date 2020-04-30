@@ -1,5 +1,42 @@
 # API
 
+### GET /nodes/info
+
+Возвращает словарь: 
+
+node_id -> [double double] (lon lat)
+```json
+{
+    "111": [
+        38.9446268,
+        45.0551932
+    ],
+}
+```
+
+### GET /objects/info
+
+Возвращает словарь: 
+
+object_id -> 
+* type: str ('infrastructure', 'other')
+* name: str (Например, 'hospital')
+* location: [double double] (lon lat)
+* ref: node_id
+```json
+{
+    "111": {
+        "type": "infrastructure",
+        "name": "hospital",
+        "location": [
+            39.0625176,
+            45.0233715
+        ],
+        "ref": "222"
+    },
+}
+```
+
 ### GET /objects/find/closest
 
 Параметры:
