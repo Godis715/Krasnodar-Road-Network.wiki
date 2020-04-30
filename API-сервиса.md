@@ -3,25 +3,21 @@
 ### GET /objects/find/closest
 
 Параметры:
-* buildings: node_id[] - узлы "дома"
+* nodes: node_id[] - узлы (любые)
 * metrics: "to" | "from" | "to-from" - способ измерения расстояния (туда, обратно, туда-обратно)
 
 ```json
 {
-    "buildings": ["111", "222", "333"],
-    "metrics": "from-to"
+    "nodes": ["111", "222", "333"],
+    "metrics": "to-from"
 }
 ```
-Возвращает словарь: node_id -> (node_id, node[]), т.е. пары (ближайший объект, путь до объекта)
+Возвращает словарь: node_id -> node_id, т.е. ближайший объект
 ```json
 {
-    "111": {
-        "object_id": "777",
-        "paths": ["111", "888", "777"]
-    },
-    "222": {
-        "...": "..."
-    }
+    "111": "777",
+    "222": "333",
+    "...": "..."
 }
 ```
 
@@ -32,8 +28,8 @@
 * max_dist: double - максимальное расстояние
 ```json
 {
-    "buildings": ["111", "222", "333"],
-    "metrics": "from-to",
+    "nodes": ["111", "222", "333"],
+    "metrics": "to-from",
     "max_dist": 500
 }
 ```
@@ -49,14 +45,14 @@
 ### GET /objects/find/optimal
 
 Параметры:
-* buildings: node_id[]
+* nodes: node_id[]
 * criterion: "closest-furthest"|"min-dist-sum"|"min-tree-weight"
 * metrics: "to" | "from" | "to-from"
 ```json
 {
-    "buildings": ["111", "222", "333"],
+    "nodes": ["111", "222", "333"],
     "criterion": "min-tree-weight",
-    "metrics": "from-to"
+    "metrics": "to-from"
 }
 ```
 Возвращает node_id
@@ -68,9 +64,8 @@
 ### GET /shortest_paths_tree
     
 Параметры:
-* buildings: node_id[]
+* nodes: node_id[]
 * object: node_id
-* metrics: "to" | "from" | "to-from" (нужно?)
 
 Возвращает дерево кратчайших путей, вес дерева и сумму кратчайших путей:
 
@@ -95,13 +90,12 @@
 ### GET /clustering
 
 Параметры:
-* buildings: node_id[]
-* metrics: "to" | "from" | "to-from" (нужно?)
+* nodes: node_id[]
 * clusters_n: int
 ```json
 {
-    "buildings": ["111", "222", "333"],
-    "metrics": "from-to"
+    "nodes": ["111", "222", "333"],
+    "metrics": "to-from"
 }
 ```
 
