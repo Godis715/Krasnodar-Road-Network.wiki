@@ -60,7 +60,7 @@ object_id ->
 
 ### GET /objects/find/in_radius
 Параметры:
-* buildings: node_id[]
+* nodes: node_id[]
 * metrics: "to" | "from" | "to-from"
 * max_dist: double - максимальное расстояние
 ```json
