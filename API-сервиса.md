@@ -14,6 +14,15 @@ node_id -> [double double] (lon lat)
 }
 ```
 
+### GET /links/info
+
+Возвращает массив: 
+
+[[node_id, node_id], ...]
+```json
+[["295168889", "297087349"],["297087349", "295168889"],]
+```
+
 ### GET /objects/info
 
 Возвращает словарь: 
