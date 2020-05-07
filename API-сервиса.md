@@ -46,7 +46,7 @@ object_id ->
 }
 ```
 
-### GET /objects/find/closest
+### POST /objects/find/closest
 
 Параметры:
 * nodes: node_id[] - узлы (любые)
@@ -67,7 +67,7 @@ object_id ->
 }
 ```
 
-### GET /objects/find/in_radius
+### POST /objects/find/in_radius
 Параметры:
 * nodes: node_id[]
 * metrics: "to" | "from" | "to-from"
@@ -88,7 +88,7 @@ object_id ->
 }
 ```
 
-### GET /objects/find/optimal
+### POST /objects/find/optimal
 
 Параметры:
 * nodes: node_id[]
@@ -107,7 +107,7 @@ object_id ->
     "object_id": "444"
 }
 ```
-### GET /shortest_paths_tree
+### POST /shortest_paths_tree
     
 Параметры:
 * nodes: node_id[]
@@ -133,14 +133,16 @@ object_id ->
     }
 ```
 
-### GET /clustering
+### POST /clustering
 
 Параметры:
 * nodes: node_id[]
 * clusters_n: int
+* metrics: "to" | "from" | "to-from"
 ```json
 {
     "nodes": ["111", "222", "333"],
+    "clusters_n": 5,
     "metrics": "to-from"
 }
 ```
@@ -148,20 +150,29 @@ object_id ->
 Возвращает `clusters_n` дендрограмм:
 ```json
 [
-    {
-        "height": 1,
-        "children": [
+    "Массив дендрограмм",
+    [
+        "Словарь-массив с индексами номерами кластеров",
+        [
+            "К кластеру 0 подключился кластер 2 на высоте 5",
             {
-                "height": 3,
+                "cluster": 2,
+                "height": 5
+            },
+            "Затем - кластер i на высоте h",
+            {
                 "...": "..."
+            }
+        ],
+        [
+            {
+                "cluster": 4,
+                "height": 3
             },
             {
                 "...": "..."
             }
         ]
-    },
-    {
-        "...": "..."
-    }
+    ]
 ]
 ```
