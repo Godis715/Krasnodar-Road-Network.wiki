@@ -113,23 +113,13 @@ object_id ->
 * nodes: node_id[]
 * object: node_id
 
-Возвращает дерево кратчайших путей, вес дерева и сумму кратчайших путей:
+Возвращает дерево кратчайших путей (массив дуг), вес дерева и сумму кратчайших путей:
 
 ```json
    {
         "tree_weight": 500,
         "paths_weight": 1000,
-        "shortest_paths_tree": {
-            "root": {
-                "node_id": "123",
-                "children": [
-                    {
-                        "node_id": "456",
-                        "...": "..."
-                    }
-                ]
-            }
-        }
+        "shortest_paths_tree": [[node_id, node_id], ...]
     }
 ```
 
