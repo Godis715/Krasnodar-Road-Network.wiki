@@ -119,7 +119,7 @@ object_id ->
    {
         "tree_weight": 500,
         "paths_weight": 1000,
-        "shortest_paths_tree": [[node_id, node_id], ...]
+        "shortest_paths_tree": [["1028409650", "1017947210"], ["1028410041", "1028409650"]]
     }
 ```
 
