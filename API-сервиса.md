@@ -28,7 +28,7 @@ node_id -> [double double] (lon lat)
 Возвращает словарь: 
 
 object_id -> 
-* type: str ('infrastructure', 'other')
+* type: str (Например, 'infrastructure')
 * name: str (Например, 'hospital')
 * location: [double double] (lon lat)
 * ref: node_id
