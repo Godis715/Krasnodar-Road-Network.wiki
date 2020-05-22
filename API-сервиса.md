@@ -129,12 +129,10 @@ object_id ->
 Параметры:
 * nodes: node_id[]
 * clusters_n: int
-* metrics: "to" | "from" | "to-from"
 ```json
 {
     "nodes": ["111", "222", "333"],
-    "clusters_n": 5,
-    "metrics": "to-from"
+    "clusters_n": 5
 }
 ```
 
